@@ -14,7 +14,7 @@ function Sidebar() {
 
             <ul className="nav flex-column p-2">
                 <li className="nav-item">
-                    <Link className="nav-link text-white" to="/">
+                    <Link className="nav-link text-white" to="/dashboard">
                         📊 Dashboard
                     </Link>
                 </li>
@@ -55,6 +55,12 @@ function Sidebar() {
                     <Link className="nav-link text-white" to="/LeaveManagement">
                         <FaPlaneDeparture className="me-2" />
                         Leave Management
+                    </Link>
+                </li>
+                <li className="nav-item">
+                    <Link className="nav-link text-white" to="/Login">
+                        <FaPlaneDeparture className="me-2" />
+                        Login
                     </Link>
                 </li>
             

@@ -3,10 +3,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System;
 using WebAPI.Data;
-
-using WebAPI.Entities;
 using WebAPI.Model;
-using WebAPI.Service;
+using WebAPI.Model.Entities;
+using WebAPI.Service.Interfaces;
 
 namespace WebAPI.Controllers
 {

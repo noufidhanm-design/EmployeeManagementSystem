@@ -1,20 +1,18 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-using Microsoft.AspNetCore.Http;
+using WebAPI.Model.Enums;
 
-namespace WebAPI.Entities
+namespace WebAPI.Model.DTO
 {
-    public class Employee
+    public class EmployeeGetDTO
     {
-        public int Id { get; set; }
         [Required]
         [MaxLength(50)]
-        public string Name { get; set; } 
+        public string Name { get; set; }
         public string Email { get; set; } = string.Empty;
         public string Phone { get; set; } = string.Empty;
         public string Department { get; set; } = string.Empty;
         public string Designation { get; set; } = string.Empty;
-        [Column(TypeName = "decimal(18,3)")]
+
         public decimal Salary { get; set; }
         public bool IsActive { get; set; }
 
@@ -25,23 +23,11 @@ namespace WebAPI.Entities
         public string Nationality { get; set; } = string.Empty;
         public string Address { get; set; } = string.Empty;
         public string EmpId { get; set; }
-        [Column(TypeName = "decimal(18,3)")]
+
         public decimal Allowance { get; set; }
 
         public string? profilePhotoFile { get; set; }
     }
-    public enum Gender
-    {
-        Male,
-        Female,
-        Other
-    }
 
-    public enum MaritalStatus
-    {
-        Single,
-        Married,
-        Divorced,
-        Widowed
-    }
+
 }

@@ -1,6 +1,6 @@
-﻿using WebAPI.Entities;
+﻿using WebAPI.Model.Entities;
 
-namespace WebAPI.Service
+namespace WebAPI.Service.Interfaces
 {
     public interface IDepartmentService
     {

@@ -1,8 +1,12 @@
 ﻿
 
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using WebAPI.Data;
+using WebAPI.Mappings;
 using WebAPI.Service;
+using WebAPI.Service.Implementations;
+using WebAPI.Service.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,10 +16,13 @@ builder.Services.AddControllers();
 // Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+//AutoMapper
+builder.Services.AddAutoMapper(cfg => { }, typeof(AutoMapperProfile));
 //reg services
 builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 builder.Services.AddScoped<IDepartmentService, DepartmentService>();
 builder.Services.AddScoped<IDesignationService, DesignationService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
 
 
 // DbContext (optional, can skip if testing without DB)

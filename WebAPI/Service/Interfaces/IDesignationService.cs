@@ -1,5 +1,5 @@
-﻿using WebAPI.Entities;
-namespace WebAPI.Service
+﻿using WebAPI.Model.Entities;
+namespace WebAPI.Service.Interfaces
 {
     public interface IDesignationService
     {

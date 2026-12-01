@@ -1,8 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebAPI.Data;
-using WebAPI.Entities;
-using WebAPI.Service;
+using WebAPI.Model.DTO;
+using WebAPI.Model.Entities;
+using WebAPI.Model.DTO;
+using WebAPI.Service.Interfaces;
 
 namespace WebAPI.Controllers
 {
@@ -26,7 +28,7 @@ namespace WebAPI.Controllers
         }
 
         [HttpPost("AddDepartment")]
-        public async Task<IActionResult> AddDepartment([FromBody] Department dto)
+        public async Task<IActionResult> AddDepartment([FromBody] DepartmentAddDTO dto)
         {
             var department = new Department {
                 Name=dto.Name,

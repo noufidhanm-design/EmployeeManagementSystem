@@ -1,8 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using WebAPI.Data;
-using WebAPI.Entities;
+using WebAPI.Model.Entities;
+using WebAPI.Service.Interfaces;
 
-namespace WebAPI.Service
+namespace WebAPI.Service.Implementations
 {
     public class DesignationService: IDesignationService
     {

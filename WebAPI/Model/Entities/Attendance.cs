@@ -1,4 +1,4 @@
-﻿namespace WebAPI.Entities
+﻿namespace WebAPI.Model.Entities
 {
     public class Attendance
     {

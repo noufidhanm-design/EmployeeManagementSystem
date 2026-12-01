@@ -1,39 +1,34 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using WebAPI.Entities;
+using WebAPI.Model.Enums;
 using Microsoft.AspNetCore.Http;
 
-namespace WebAPI.Model
+namespace WebAPI.Model.DTO
 {
-    public class CreateEmployeeViewModel
+    public class EmployeeAddDTO
     {
-        public int Id { get; set; }
-
         [Required(ErrorMessage = "Name of the Employee is required")]
         [MaxLength(50)]
-        public string Name { get; set; } = string.Empty;
-
+        public string Name { get; set; }
         public string Email { get; set; } = string.Empty;
         public string Phone { get; set; } = string.Empty;
         public string Department { get; set; } = string.Empty;
         public string Designation { get; set; } = string.Empty;
 
         public decimal? Salary { get; set; }
-        public decimal? Allowance { get; set; }
-
         public bool IsActive { get; set; }
 
         public DateTime? JoinDate { get; set; }
         public DateTime? DOB { get; set; }
-
-        public string Gender { get; set; } = string.Empty;
-        public string MaritalStatus { get; set; } = string.Empty;
+        public Gender Gender { get; set; }
+        public MaritalStatus MaritalStatus { get; set; }
         public string Nationality { get; set; } = string.Empty;
         public string Address { get; set; } = string.Empty;
-        public string EmpId { get; set; } = string.Empty;
+        public string EmpId { get; set; }
+   
+        public decimal? Allowance { get; set; }
 
-        public IFormFile? ProfilePhotoFile { get; set; }
+        public IFormFile? profilePhotoFile { get; set; }
     }
-
 
 }
