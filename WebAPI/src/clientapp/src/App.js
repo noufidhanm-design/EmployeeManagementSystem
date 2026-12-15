@@ -1,3 +1,5 @@
+// <reference path="pages/loginreg.jsx" />
+// <reference path="pages/loginreg.jsx" />
 
 
 
@@ -15,17 +17,18 @@ import DesignationList from "./Pages/DesignationList";
 import Attendance from "./Pages/AttendanceMngt";
 import EmployeeList from "./Pages/EmployeeList";
 import Leave from "./Pages/LeaveManagement";
+import LoginReg from "./Pages/LoginReg";
 import Login from "./Pages/Login";
 
 function App() {
     return (
         <BrowserRouter>
             <Routes>
-                {/* Default page */}
                 <Route path="/" element={<Navigate to="/login" />} />
 
-                {/* Login without Layout */}
+                {/* Login and Registration */}
                 <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<LoginReg />} />
                 <Route element={<Layout />}>
                     {/*<Route path="/login" element={<Employee />} />*/}
                     <Route path="/dashboard" element={<Dashboard />} />
@@ -34,12 +37,12 @@ function App() {
                     <Route path="/departmentList" element={<DepartmentList />} />
                     <Route path="/designations" element={<Designation />} />
                     <Route path="/designationList" element={<DesignationList />} />
-                
+
                     <Route path="/attendance" element={<Attendance />} />
                     <Route path="/employee/edit/:id" element={<Employee />} />
                     <Route path="/employee-list" element={<EmployeeList />} />
                     <Route path="/LeaveManagement" element={<Leave />} />
-            
+
                 </Route>
 
             </Routes>
@@ -48,3 +51,13 @@ function App() {
 }
 
 export default App;
+
+
+//import LoginReg from "./Pages/LoginReg";
+///*import Hello from "./Pages/LoginReg";*/
+//function App() {
+//    return <LoginReg />
+   
+ 
+//}
+//export default App;

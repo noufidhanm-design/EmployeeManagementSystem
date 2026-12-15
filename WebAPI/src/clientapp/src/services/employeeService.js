@@ -3,36 +3,34 @@
 import axios from "axios";
 
 const API_URL = `${process.env.REACT_APP_API_URL}/Employees`;
+//jwt
+const getAuthConfig = () => ({
+    headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`
+    }
+});
 
 // ✅ Add employee
-//export const addEmployee = (employee) => {
-//    return axios.post(API_URL, employee, {
-//        headers: { "Content-Type": "application/json" }
-//    });
-//};
+
 export const addEmployee = (employeeFormData) => {
-    return axios.post(API_URL, employeeFormData);
+    return axios.post(API_URL, employeeFormData, getAuthConfig());
 };
 
 // ✅ Get employee by ID (for Edit)
 export const getEmployeeById = (id) => {
-    return axios.get(`${API_URL}/${id}`);
+    return axios.get(`${API_URL}/${id}`, getAuthConfig());
 };
 
 //getnext employee id
 export const getNextEmployeeId = () => {
-    return axios.get(`${API_URL}/next-id`);
+    return axios.get(`${API_URL}/next-id`, getAuthConfig());
 };
 
 // ✅ Update employee
 export const updateEmployee = (id, employeeFormData) => {
-    return axios.put(`${API_URL}/${id}`, employeeFormData);
+    return axios.put(`${API_URL}/${id}`, employeeFormData, getAuthConfig());
 };
-//export const updateEmployee = (id, employee) => {
-//    return axios.put(`${API_URL}/${id}`, employee, {
-//        headers: { "Content-Type": "application/json" }
-//    });
-//};
+
 
 
 

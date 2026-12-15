@@ -13,3 +13,15 @@ export const login = (loginData) => {
         }
     );
 };
+// Registration API
+export const RegisterUser = (registration) => {
+    return axios.post(
+        `${API_URL}/Registration`,
+        registration,
+        {
+            headers: {
+                "Content-Type": "application/json"
+            }
+        }
+    );
+};

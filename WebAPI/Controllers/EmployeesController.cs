@@ -9,9 +9,11 @@ using WebAPI.Model.DTO;
 using WebAPI.Model.Enums;
 using WebAPI.Service.Interfaces;
 using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 namespace WebAPI.Controllers
 {
     [ApiController]
+    [Authorize]
     [Route("api/[controller]")]
     public class EmployeesController : ControllerBase
     {
@@ -77,7 +79,7 @@ private readonly IEmployeeService _employeeService;
                 return BadRequest("Invalid MaritalStatus");
 
             //map dto to entity
-            mapper.Map<Employee>(employeeAddDTO);
+           var employee= mapper.Map<Employee>(employeeAddDTO);
             //var employee = new Employee
             //{
             //    EmpId = employeeAddDTO.EmpId,
@@ -159,9 +161,12 @@ private readonly IEmployeeService _employeeService;
 
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateEmployee(int id, Employee emp)
+      
+        public async Task<IActionResult> UpdateEmployee(int id,[ FromBody]EmployeeUpdateDTO employeeUpdateDTO)
         {
-            var updated = await _employeeService.UpdateEmployeeAsync(id, emp);
+
+            var employee = mapper.Map<Employee>(employeeUpdateDTO);
+            var updated = await _employeeService.UpdateEmployeeAsync(id, employee);
 
             if (updated == null)
             {

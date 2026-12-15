@@ -22,7 +22,7 @@ namespace WebAPI.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("WebAPI.Entities.Department", b =>
+            modelBuilder.Entity("WebAPI.Model.Entities.Department", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -54,7 +54,7 @@ namespace WebAPI.Migrations
                     b.ToTable("tbl_Department");
                 });
 
-            modelBuilder.Entity("WebAPI.Entities.Designation", b =>
+            modelBuilder.Entity("WebAPI.Model.Entities.Designation", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -90,7 +90,7 @@ namespace WebAPI.Migrations
                     b.ToTable("tbl_Designations");
                 });
 
-            modelBuilder.Entity("WebAPI.Entities.Employee", b =>
+            modelBuilder.Entity("WebAPI.Model.Entities.Employee", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -160,16 +160,13 @@ namespace WebAPI.Migrations
                     b.ToTable("tbl_Employee");
                 });
 
-            modelBuilder.Entity("WebAPI.Entities.User", b =>
+            modelBuilder.Entity("WebAPI.Model.Entities.User", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<bool>("Active")
-                        .HasColumnType("bit");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -179,11 +176,7 @@ namespace WebAPI.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Password")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Role")
+                    b.Property<string>("PasswordHash")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 

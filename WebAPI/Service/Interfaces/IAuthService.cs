@@ -1,10 +1,18 @@
-﻿using WebAPI.Model.Entities;
+﻿using WebAPI.Model.DTO;
+using WebAPI.Model.Entities;
 
 namespace WebAPI.Service
 {
     public interface IAuthService
     {
         //Task<LoginResponse> LoginAsync(LoginRequest loginRequest);
-        Task<Login> LoginAsync(Login login);
+      
+        Task<bool> RegisterAsyn(RegisterDTO registerDTO);
+        Task<string?> LoginAsync(LoginDTO login);
     }
 }
+
+
+
+
+

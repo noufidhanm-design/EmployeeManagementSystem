@@ -35,14 +35,21 @@ function Login() {
         };
 
         try {
-
             const response = await login(loginData);
 
-            console.log("Login successful:", response);
+            localStorage.setItem("token", response.data.token);
 
-      /*      alert("Login successful");*/
+            alert("Login successful");
 
             navigate("/dashboard");
+
+      //      const response = await login(loginData);
+
+      //      console.log("Login successful:", response);
+
+      ///*      alert("Login successful");*/
+
+      //      navigate("/dashboard");
 
         }
         catch (error) {
@@ -138,6 +145,23 @@ function Login() {
                             className="btn btn-primary w-100"
                         >
                             Login
+                        </button>
+                        {/* Forgot Password */}
+                        <button
+                            type="button"
+                            className="btn btn-link w-100 mt-2"
+                            onClick={() => navigate("/forgot-password")}
+                        >
+                            Forgot Password?
+                        </button>
+
+                        {/* Register */}
+                        <button
+                            type="button"
+                            className="btn btn-link w-100 mt-2"
+                            onClick={() => navigate("/register")}
+                        >
+                            Don't have an account? Register
                         </button>
 
                     </form>
